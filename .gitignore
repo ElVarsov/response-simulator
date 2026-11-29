@@ -1,0 +1,6 @@
+# secrets and local data
+app/.env
+**/.env
+app/runs/
+node_modules/
+source/vireon-data.zip

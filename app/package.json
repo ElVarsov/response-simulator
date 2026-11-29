@@ -1,0 +1,12 @@
+{
+  "name": "response-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Strategic response simulation for the Atenos challenge (Vireon case)",
+  "scripts": {
+    "start": "node --use-system-ca server.js",
+    "mcp": "node --use-system-ca mcp-stdio.js"
+  },
+  "engines": { "node": ">=20" }
+}

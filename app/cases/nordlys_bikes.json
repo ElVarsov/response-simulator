@@ -1,0 +1,387 @@
+{
+ "id": "nordlys_bikes",
+ "builtin": false,
+ "name": "Nordlys Bikes",
+ "description": "Finnish e‑bike maker",
+ "date": "2025-12-31",
+ "defaultMove": "Expand the direct‑to‑consumer webshop to increase its revenue share and reduce reliance on independent dealers",
+ "facts": [
+  {
+   "id": "F1",
+   "text": "Revenue EUR 42M in 2025",
+   "src": "description"
+  },
+  {
+   "id": "F2",
+   "text": "Gross margin 31%",
+   "src": "description"
+  },
+  {
+   "id": "F3",
+   "text": "180 staff",
+   "src": "description"
+  },
+  {
+   "id": "F4",
+   "text": "Assembly plant capacity 30,000 bikes a year",
+   "src": "description"
+  },
+  {
+   "id": "F5",
+   "text": "Plant running at 70% utilization",
+   "src": "description"
+  },
+  {
+   "id": "F6",
+   "text": "Sells through 60 independent dealers in Finland, Sweden and Norway (85% of revenue)",
+   "src": "description"
+  },
+  {
+   "id": "F7",
+   "text": "Own webshop accounts for 15% of revenue",
+   "src": "description"
+  },
+  {
+   "id": "F8",
+   "text": "Main rival: Dutch brand with 25% Nordic share",
+   "src": "description"
+  },
+  {
+   "id": "F9",
+   "text": "Chinese imports priced 30% lower",
+   "src": "description"
+  },
+  {
+   "id": "F10",
+   "text": "Battery cells come from one supplier in Poland",
+   "src": "description"
+  },
+  {
+   "id": "F11",
+   "text": "Cash EUR 6M",
+   "src": "description"
+  },
+  {
+   "id": "F12",
+   "text": "Bank loan EUR 10M with covenant net debt below 2.5x EBITDA",
+   "src": "description"
+  },
+  {
+   "id": "F13",
+   "text": "Dealer margin 30%",
+   "src": "data"
+  },
+  {
+   "id": "F14",
+   "text": "Average bike price EUR 2,900",
+   "src": "data"
+  },
+  {
+   "id": "F15",
+   "text": "Webshop return rate 9%",
+   "src": "data"
+  },
+  {
+   "id": "F16",
+   "text": "EBITDA 2025 EUR 3.1M",
+   "src": "data"
+  },
+  {
+   "id": "F17",
+   "text": "Stockholm retail rent about EUR 450 per m2 a year [TO CHECK]",
+   "src": "team estimate"
+  }
+ ],
+ "actors": [
+  {
+   "id": "cust",
+   "name": "Customers",
+   "side": "outside",
+   "role": "buyer",
+   "goal": "Buy affordable high‑quality e‑bikes",
+   "levers": "demand, brand perception",
+   "facts": [
+    "F14",
+    "F15",
+    "F9"
+   ]
+  },
+  {
+   "id": "dealers",
+   "name": "Independent dealers",
+   "side": "outside",
+   "role": "reseller",
+   "goal": "Sell bikes profitably",
+   "levers": "order volume, margin",
+   "facts": [
+    "F13",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "id": "supplier",
+   "name": "Battery cell supplier (Poland)",
+   "side": "outside",
+   "role": "supplier",
+   "goal": "Sell cells and maintain volume",
+   "levers": "order quantity, price",
+   "facts": [
+    "F10"
+   ]
+  },
+  {
+   "id": "competitors",
+   "name": "Competitors",
+   "side": "outside",
+   "role": "rival",
+   "goal": "Gain market share",
+   "levers": "pricing, product launch",
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "id": "investors",
+   "name": "Investors",
+   "side": "outside",
+   "role": "shareholder",
+   "goal": "Return on investment and covenant compliance",
+   "levers": "financial performance, debt levels",
+   "facts": [
+    "F12",
+    "F16",
+    "F11"
+   ]
+  },
+  {
+   "id": "board",
+   "name": "Board of Directors",
+   "side": "inside",
+   "role": "governance",
+   "goal": "Ensure sustainable growth",
+   "levers": "strategic decisions, risk",
+   "facts": [
+    "F1",
+    "F2",
+    "F12",
+    "F16"
+   ]
+  },
+  {
+   "id": "sales",
+   "name": "Sales team",
+   "side": "inside",
+   "role": "sales",
+   "goal": "Increase revenue",
+   "levers": "channel mix, pricing",
+   "facts": [
+    "F6",
+    "F7",
+    "F14",
+    "F15"
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Operations",
+   "side": "inside",
+   "role": "manufacturing",
+   "goal": "Optimise capacity utilisation",
+   "levers": "production scheduling, capacity",
+   "facts": [
+    "F4",
+    "F5",
+    "F14"
+   ]
+  }
+ ],
+ "vars": {
+  "revenue": {
+   "label": "Revenue",
+   "unit": "EUR M",
+   "min": 0,
+   "max": 200,
+   "maxStep": 5,
+   "start": 42,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "gross_margin_percent": {
+   "label": "Gross margin %",
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "maxStep": 2,
+   "start": 31,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "ebitda": {
+   "label": "EBITDA",
+   "unit": "EUR M",
+   "min": -10,
+   "max": 20,
+   "maxStep": 1,
+   "start": 3.1,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "net_debt": {
+   "label": "Net debt (loan minus cash)",
+   "unit": "EUR M",
+   "min": 0,
+   "max": 50,
+   "maxStep": 2,
+   "start": 4,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "plant_utilization_percent": {
+   "label": "Plant utilisation %",
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "maxStep": 5,
+   "start": 70,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "dealer_sales_share_percent": {
+   "label": "Dealer sales share % of revenue",
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "maxStep": 5,
+   "start": 85,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "webshop_return_rate_percent": {
+   "label": "Webshop return rate %",
+   "unit": "%",
+   "min": 0,
+   "max": 50,
+   "maxStep": 1,
+   "start": 9,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "average_bike_price": {
+   "label": "Average bike price",
+   "unit": "EUR",
+   "min": 1000,
+   "max": 5000,
+   "maxStep": 100,
+   "start": 2900,
+   "leaderOnly": false,
+   "facts": []
+  },
+  "brand_awareness_sweden_index": {
+   "label": "Brand awareness Sweden (index)",
+   "unit": "",
+   "min": 0,
+   "max": 200,
+   "maxStep": 15,
+   "start": 100,
+   "leaderOnly": false,
+   "facts": []
+  }
+ },
+ "derived": null,
+ "signals": [
+  {
+   "id": "covenant_compliance",
+   "q": "Covenant compliance",
+   "value": 1.29,
+   "unit": "ratio",
+   "op": ">",
+   "th": 2.5,
+   "facts": [
+    "F12",
+    "F16",
+    "F11"
+   ]
+  }
+ ],
+ "surprises": [
+  {
+   "id": "surprise_1",
+   "text": "Regulatory safety standards tighten in Scandinavia",
+   "p": 0.2,
+   "effects": [
+    {
+     "var": "ebitda",
+     "delta": -0.5
+    }
+   ],
+   "basis": ""
+  },
+  {
+   "id": "surprise_2",
+   "text": "Battery cell price surge due to raw‑material shortage",
+   "p": 0.15,
+   "effects": [
+    {
+     "var": "gross_margin_percent",
+     "delta": -3
+    }
+   ],
+   "basis": ""
+  },
+  {
+   "id": "surprise_3",
+   "text": "Competitor launches new low‑cost model eroding market share",
+   "p": 0.25,
+   "effects": [
+    {
+     "var": "revenue",
+     "delta": -5
+    }
+   ],
+   "basis": ""
+  },
+  {
+   "id": "surprise_4",
+   "text": "Seasonal summer demand spike",
+   "p": 0.3,
+   "effects": [
+    {
+     "var": "revenue",
+     "delta": 4
+    }
+   ],
+   "basis": ""
+  }
+ ],
+ "findings": [],
+ "leaders": [
+  {
+   "name": "CEO",
+   "role": "Chief Executive Officer",
+   "owns": "overall strategy and performance",
+   "flags": []
+  },
+  {
+   "name": "CFO",
+   "role": "Chief Financial Officer",
+   "owns": "cash, debt, budgeting",
+   "flags": []
+  },
+  {
+   "name": "COO",
+   "role": "Chief Operating Officer",
+   "owns": "production, capacity",
+   "flags": []
+  },
+  {
+   "name": "CMO",
+   "role": "Chief Marketing Officer",
+   "owns": "sales channels and market positioning",
+   "flags": []
+  }
+ ],
+ "presets": [],
+ "updated": "2026-11-28T17:10:23.652Z"
+}
