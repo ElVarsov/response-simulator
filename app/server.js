@@ -38,6 +38,11 @@ createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   const caseId = url.searchParams.get('case') || 'vireon';
+  // PUBLIC_DEMO=1: safe public instance. Read-only companies, no MCP, no model calls (run it without an API key).
+  if (process.env.PUBLIC_DEMO === '1') {
+    const write = (p.startsWith('/api/cases') && req.method !== 'GET') || p === '/mcp' || p.endsWith('/rerun');
+    if (write) return send(res, 403, { error: 'This is a public read-only demo. Run it locally (see the GitHub README) to create companies or run live.' });
+  }
   try {
     if (p === '/mcp') {
       // Streamable HTTP transport, stateless: POST JSON-RPC in, application/json out. No server-initiated stream.
@@ -90,4 +95,4 @@ createServer(async (req, res) => {
   } catch (e) {
     send(res, /Unknown company|not found/i.test(e.message) ? 404 : /read-only|cannot be deleted|needs an API key|Pick at least|Describe/i.test(e.message) ? 400 : 500, { error: String(e.message || e) });
   }
-}).listen(PORT, () => console.log(`Response simulator on http://localhost:${PORT} (${mode()} mode)`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Response simulator on http://localhost:${PORT} (${mode()} mode)`));

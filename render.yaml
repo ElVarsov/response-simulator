@@ -1,0 +1,13 @@
+# One-click public demo on Render (free plan). Read-only, recorded Vireon run, no API key needed.
+services:
+  - type: web
+    name: response-simulator
+    runtime: node
+    plan: free
+    buildCommand: echo "no dependencies"
+    startCommand: node app/server.js
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"
